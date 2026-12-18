@@ -1,6 +1,6 @@
 // ==== Go Links Prototype ====
 // Vanilla JavaScript version using localStorage for persistence
-// Fixed: anchor href + target="_blank" works reliably for file:// protocol
+// Fixed: reliable click-to-open for file:// protocol
 
 // ==== Configuration ====
 const STORAGE_KEY = 'golinks_prototype_v1';
@@ -136,8 +136,9 @@ function renderLinks(filteredLinks) {
   
   noLinksHint.style.display = 'none';
   
-  // For reliable file:// protocol support, use anchor href + target="_blank"
-  // This ensures clicking always opens the URL in a new tab, regardless of browser
+  // Use anchor href for reliable navigation across all protocols (file:// and http://)
+  // We DO NOT use target="_blank" because some browsers block new tabs from file:// protocol.
+  // Same-tab navigation is always reliable.
   linksToShow.map((link, index) => {
     // Ensure URL has a protocol for file:// consistency
     const displayUrl = link.url.startsWith('http://') || link.url.startsWith('https://')
@@ -147,7 +148,7 @@ function renderLinks(filteredLinks) {
     return `
       <li class="link-item">
         <div>
-          <a href="${displayUrl}" class="link-alias" data-alias="${link.alias}" data-url="${link.url}" target="_blank" rel="noopener noreferrer">
+          <a href="${displayUrl}" class="link-alias" data-alias="${link.alias}" data-url="${link.url}">
             go/${link.alias}
           </a>
           ${link.description ? `<p class="link-desc">${escapeHtml(link.description)}</p>` : ''}
@@ -173,12 +174,14 @@ function renderLinks(filteredLinks) {
     });
   });
   
-  // Alias links: the anchor's href + target="_blank" handles opening the URL
-  // in a new tab reliably. We add a toast notification for user feedback.
+  // Alias links: the anchor's href handles navigation reliably across all protocols
+  // (file:// and http://). No target="_blank" — same-tab navigation is always guaranteed.
+  // Note: Clicking a link will navigate the current tab to the URL.
+  // Use browser Back to return to the prototype.
   document.querySelectorAll('.link-alias').forEach(a => {
     a.addEventListener('click', (e) => {
-      e.stopPropagation();
-      // Show toast feedback — navigation happens via the anchor's href/target
+      // Do not prevent default — let the anchor navigate the current tab
+      // This is the only reliable approach for file:// protocol
       const url = a.getAttribute('data-url');
       if (url) {
         showToast(`Opening: ${url}`, 'success');
@@ -297,8 +300,9 @@ function clearSearch() {
 }
 
 // ==== Redirect to URL ====
-// Note: Redirect is handled by the anchor tag's href + target="_blank"
-// in renderLinks(). This works reliably for both file:// and http:// protocols.
+// Note: Redirect is handled by the anchor tag's href in renderLinks().
+// Same-tab navigation is used for reliable file:// protocol support.
+// Use browser Back to return to the prototype.
 
 // ==== Escape HTML ====
 function escapeHtml(text) {
