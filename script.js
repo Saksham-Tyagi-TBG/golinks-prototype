@@ -1,0 +1,214 @@
+// ==== Go Links Prototype ====
+// Vanilla JavaScript version using localStorage for persistence
+
+// ==== Configuration ====
+const STORAGE_KEY = 'golinks_prototype_v1';
+
+// ==== DOM Element Caches ====
+const form = document.getElementById('link-form');
+const aliasInput = document.getElementById('alias');
+const urlInput = document.getElementById('url');
+const descriptionInput = document.getElementById('description');
+const tagsInput = document.getElementById('tags');
+const linksList = document.getElementById('links-list');
+
+// ==== State ====
+let links = [];
+
+// ==== Initialize ====
+document.addEventListener('DOMContentLoaded', () => {
+  // Load existing links from localStorage
+  loadLinks();
+  
+  // Render the links list
+  renderLinks();
+  
+  // Set up event listeners
+  form.addEventListener('submit', handleFormSubmit);
+});
+
+// ==== Load links from localStorage ====
+function loadLinks() {
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if (stored) {
+    try {
+      links = JSON.parse(stored);
+      // Validate that all links have required fields
+      links = links.filter(l => l.alias && l.url);
+    } catch (e) {
+      console.error('Failed to parse stored links', e);
+      links = [];
+    }
+  } else {
+    links = [];
+  }
+}
+
+// ==== Save links to localStorage ====
+function saveLinks() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(links));
+  } catch (e) {
+    console.error('Failed to save links to localStorage', e);
+  }
+}
+
+// ==== Handle form submission ====
+function handleFormSubmit(e) {
+  e.preventDefault();
+  
+  // Get form values
+  const alias = aliasInput.value.trim();
+  const url = urlInput.value.trim();
+  const description = descriptionInput.value.trim();
+  const tagsRaw = tagsInput.value.trim();
+  
+  // Validate
+  if (!alias || !url) {
+    showToast('Alias and URL are required', 'error');
+    return;
+  }
+  
+  // Validate URL format
+  try {
+    new URL(url);
+  } catch (e) {
+    showToast('Please enter a valid URL (must start with http:// or https://)', 'error');
+    return;
+  }
+  
+  // Parse tags
+  const tags = tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(t => t) : [];
+  
+  // Create new link object
+  const newLink = {
+    id: Date.now(),
+    alias,
+    url,
+    description: description || '',
+    tags,
+    createdAt: new Date().toISOString()
+  };
+  
+  // Add to links array
+  links.unshift(newLink); // Add to beginning (newest first)
+  
+  // Save to localStorage
+  saveLinks();
+  
+  // Render updated list
+  renderLinks();
+  
+  // Clear form
+  form.reset();
+  
+  // Focus alias input for next entry
+  aliasInput.focus();
+  
+  showToast('Link created successfully!', 'success');
+}
+
+// ==== Render links list ====
+function renderLinks() {
+  if (links.length === 0) {
+    linksList.innerHTML = '<p class="hint">No links yet. Create one above!</p>';
+    return;
+  }
+  
+  linksList.innerHTML = links.map((link, index) => `
+    <li class="link-item">
+      <div>
+        <a href="#" class="link-alias" data-alias="${link.alias}" data-url="${link.url}">
+          go/${link.alias}
+        </a>
+        ${link.description ? `<p class="link-desc">${escapeHtml(link.description)}</p>` : ''}
+      </div>
+      <div class="link-actions">
+        <span class="link-tags">
+          ${link.tags.length > 0 
+            ? link.tags.map(t => `<span class="tag">#${t}</span>`).join(' ')
+            : ''}
+        </span>
+        <button class="link-delete" data-id="${link.id}" aria-label="Delete link go/${link.alias}">×</button>
+      </div>
+    </li>
+  `).join('');
+  
+  // Add event listeners for delete buttons
+  document.querySelectorAll('.link-delete').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const linkId = parseInt(btn.getAttribute('data-id'));
+      deleteLink(linkId);
+    });
+  });
+  
+  // Add event listeners for alias links (show URL on click)
+  document.querySelectorAll('.link-alias').forEach(a => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const url = a.getAttribute('data-url');
+      showUrlInfo(url);
+    });
+  });
+}
+
+// ==== Delete a link ====
+function deleteLink(linkId) {
+  if (confirm('Are you sure you want to delete this link?')) {
+    links = links.filter(l => l.id !== linkId);
+    saveLinks();
+    renderLinks();
+    showToast('Link deleted', 'success');
+  }
+}
+
+// ==== Show URL info ====
+function showUrlInfo(url) {
+  // In a real app, this would redirect. For prototype, show the URL.
+  alert(`URL: ${url}\n\nThis would redirect to the linked destination in a full implementation.`);
+}
+
+// ==== Escape HTML ====
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// ==== Show toast notification ====
+function showToast(message, type = 'success') {
+  // Remove any existing toast
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <span style="font-size: 0.875rem;">${message}</span>
+    </div>
+  `;
+  
+  toast.style.position = 'fixed';
+  toast.style.bottom = '20px';
+  toast.style.left = '50%';
+  toast.style.transform = 'translateX(-50%)';
+  toast.style.background = type === 'success' ? 'var(--success)' : 'var(--error)';
+  toast.style.color = '#fff';
+  toast.style.padding = '0.75rem 1.25rem';
+  toast.style.borderRadius = '6px';
+  toast.style.zIndex = '1000';
+  toast.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+  toast.style.maxWidth = '80vw';
+  toast.style.fontFamily = '"DM Sans", sans-serif';
+  
+  document.body.appendChild(toast);
+  
+  // Auto-remove after 3 seconds
+  setTimeout(() => {
+    if (toast.parentNode) {
+      toast.parentNode.removeChild(toast);
+    }
+  }, 3000);
+}
