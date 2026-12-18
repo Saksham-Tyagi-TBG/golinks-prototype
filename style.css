@@ -103,6 +103,34 @@ p { margin-bottom: 1rem; }
   padding-right: 4ch;
 }
 
+/* ==== Quick search ==== */
+.quick-search {
+  margin-bottom: 2rem;
+}
+
+.quick-search .hint {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--success-bg);
+}
+
 /* ==== Buttons ==== */
 .btn-primary {
   display: inline-block;

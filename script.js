@@ -11,9 +11,11 @@ const urlInput = document.getElementById('url');
 const descriptionInput = document.getElementById('description');
 const tagsInput = document.getElementById('tags');
 const linksList = document.getElementById('links-list');
+const searchInput = document.getElementById('search-input');
 
 // ==== State ====
 let links = [];
+let currentSearch = '';
 
 // ==== Initialize ====
 document.addEventListener('DOMContentLoaded', () => {
@@ -25,6 +27,18 @@ document.addEventListener('DOMContentLoaded', () => {
   
   // Set up event listeners
   form.addEventListener('submit', handleFormSubmit);
+  
+  // Set up keyboard search
+  searchInput.addEventListener('input', handleSearchInput);
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      resolveSearch();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      clearSearch();
+    }
+  });
 });
 
 // ==== Load links from localStorage ====
@@ -108,14 +122,20 @@ function handleFormSubmit(e) {
   showToast('Link created successfully!', 'success');
 }
 
-// ==== Render links list ====
-function renderLinks() {
-  if (links.length === 0) {
+// ==== Render links list (optionally filtered by search term) ====
+function renderLinks(filteredLinks) {
+  const linksToShow = filteredLinks || links;
+  const noLinksHint = document.getElementById('no-links-hint');
+  
+  if (linksToShow.length === 0) {
     linksList.innerHTML = '<p class="hint">No links yet. Create one above!</p>';
+    noLinksHint.style.display = 'block';
     return;
   }
   
-  linksList.innerHTML = links.map((link, index) => `
+  noLinksHint.style.display = 'none';
+  
+  linksList.innerHTML = linksToShow.map((link, index) => `
     <li class="link-item">
       <div>
         <a href="#" class="link-alias" data-alias="${link.alias}" data-url="${link.url}">
@@ -143,12 +163,18 @@ function renderLinks() {
     });
   });
   
-  // Add event listeners for alias links (redirect on click)
+  // Add event listeners for alias links
+  // - If there's an active search, only these filtered links respond
+  // - Otherwise, all links redirect on click
+  const activeSearch = document.querySelector('.link-item.highlight');
+  const targets = activeSearch ? document.querySelectorAll('.link-item.highlight .link-alias') : document.querySelectorAll('.link-alias');
+  
   document.querySelectorAll('.link-alias').forEach(a => {
     a.addEventListener('click', (e) => {
       e.preventDefault();
       const url = a.getAttribute('data-url');
       redirectToUrl(url);
+      if (!activeSearch) clearSearch();
     });
   });
 }
@@ -163,6 +189,103 @@ function deleteLink(linkId) {
   }
 }
 
+// ==== Keyboard search ====
+function handleSearchInput(e) {
+  const term = e.target.value.trim().toLowerCase();
+  currentSearch = term;
+  searchLinks(term);
+}
+
+function searchLinks(term) {
+  if (!term) {
+    // No search term — show all links
+    renderLinks();
+    const noLinksHint = document.getElementById('no-links-hint');
+    noLinksHint.style.display = links.length === 0 ? 'block' : 'none';
+    return;
+  }
+  
+  // Filter links by alias or description or tags matching the term
+  const termPattern = new RegExp(term, 'i');
+  const matchedLinks = links.filter(link => {
+    return termPattern.test(link.alias) ||
+           termPattern.test(link.description) ||
+           link.tags.some(t => termPattern.test(t));
+  });
+  
+  // Show matched links or hint if none matched
+  const linksList = document.getElementById('links-list');
+  const noLinksHint = document.getElementById('no-links-hint');
+  noLinksHint.style.display = matchedLinks.length === 0 ? 'block' : 'none';
+  
+  if (matchedLinks.length === 0) {
+    linksList.innerHTML = `<p class="hint">No links match "<span>${escapeHtml(term)}</span>".</p>`;
+    return;
+  }
+  
+  // Render matched links, highlighting the first one
+  let html = matchedLinks.map((link, index) => {
+    const isFirst = index === 0;
+    const highlightClass = isFirst ? ' highlight' : '';
+    return `
+      <li class="link-item${highlightClass}">
+        <div>
+          <a href="#" class="link-alias" data-alias="${link.alias}" data-url="${link.url}">
+            go/${link.alias}
+          </a>
+          ${link.description ? `<p class="link-desc">${escapeHtml(link.description)}</p>` : ''}
+        </div>
+        <div class="link-actions">
+          <span class="link-tags">
+            ${link.tags.length > 0 
+              ? link.tags.map(t => `<span class="tag">#${t}</span>`).join(' ')
+              : ''}
+          </span>
+        </div>
+      </li>
+    `;
+  }).join('');
+  
+  linksList.innerHTML = html;
+  
+  // Highlight the first link for keyboard navigation
+  const firstItem = linksList.querySelector('.link-item.highlight');
+  if (firstItem) {
+    firstItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+function resolveSearch() {
+  const term = searchInput.value.trim();
+  
+  if (!term) return;
+  
+  // Find the first link matching the search term
+  const matchedLinks = links.filter(link => {
+    return link.alias.toLowerCase().includes(term.toLowerCase()) ||
+           link.description.toLowerCase().includes(term.toLowerCase()) ||
+           link.tags.some(t => t.toLowerCase().includes(term.toLowerCase()));
+  });
+  
+  if (matchedLinks.length > 0) {
+    // Redirect to the first match
+    redirectToUrl(matchedLinks[0].url);
+    showToast(`Resolved: go/${matchedLinks[0].alias}`, 'success');
+    clearSearch();
+  } else {
+    showToast('No link found matching that alias', 'error');
+    clearSearch();
+  }
+}
+
+function clearSearch() {
+  searchInput.value = '';
+  currentSearch = '';
+  renderLinks();
+  const noLinksHint = document.getElementById('no-links-hint');
+  noLinksHint.style.display = links.length === 0 ? 'block' : 'none';
+}
+
 // ==== Redirect to URL ====
 function redirectToUrl(url) {
   // Validate URL has a protocol
@@ -175,8 +298,6 @@ function redirectToUrl(url) {
   // Alternative for same-tab redirect (uncomment if preferred):
   // window.location = url;
 }
-
-// In the renderLinks function, change the alias click handler:
 
 // ==== Escape HTML ====
 function escapeHtml(text) {
