@@ -143,12 +143,12 @@ function renderLinks() {
     });
   });
   
-  // Add event listeners for alias links (show URL on click)
+  // Add event listeners for alias links (redirect on click)
   document.querySelectorAll('.link-alias').forEach(a => {
     a.addEventListener('click', (e) => {
       e.preventDefault();
       const url = a.getAttribute('data-url');
-      showUrlInfo(url);
+      redirectToUrl(url);
     });
   });
 }
@@ -163,11 +163,20 @@ function deleteLink(linkId) {
   }
 }
 
-// ==== Show URL info ====
-function showUrlInfo(url) {
-  // In a real app, this would redirect. For prototype, show the URL.
-  alert(`URL: ${url}\n\nThis would redirect to the linked destination in a full implementation.`);
+// ==== Redirect to URL ====
+function redirectToUrl(url) {
+  // Validate URL has a protocol
+  if (!/^https?:\/\//i.test(url)) {
+    url = 'https://' + url;
+  }
+  // Open in new tab, or you could use window.location = url for same-tab
+  window.open(url, '_blank') .focus();
+  
+  // Alternative for same-tab redirect (uncomment if preferred):
+  // window.location = url;
 }
+
+// In the renderLinks function, change the alias click handler:
 
 // ==== Escape HTML ====
 function escapeHtml(text) {
