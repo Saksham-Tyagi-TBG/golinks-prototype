@@ -2,55 +2,41 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Go Links Prototype</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go Links</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
-  <main class="page">
-    <div class="header">
-      <h1>Go Links</h1>
-      <p>Create short aliases for your favorite URLs</p>
-    </div>
+  <h1>Go Links</h1>
 
-    <section class="create-section">
-      <h2>Create a new link</h2>
-      <form id="link-form" novalidate>
-        <div class="form-group">
-          <label for="url">URL <span class="required">*</span></label>
-          <input type="url" id="url" name="url" required placeholder="https://">
-        </div>
-        <div class="form-group">
-          <label for="alias">Alias <span class="required">*</span></label>
-          <input type="text" id="alias" name="alias" required>
-        </div>
-        <div class="form-group">
-          <label for="description">Description</label>
-          <textarea id="description" name="description" rows="3" placeholder="What is this link for?"></textarea>
-        </div>
-        <div class="form-group">
-          <label for="tags">Tags (comma-separated)</label>
-          <input type="text" id="tags" name="tags" placeholder="e.g., placements, docs, study">
-        </div>
-        <button type="submit" class="btn-primary">Create Link</button>
-      </form>
-    </section>
+  <p>
+    Namespace:
+    <select id="space">
+      <option>personal</option>
+      <option>team</option>
+    </select>
+    Your role:
+    <select id="role">
+      <option>editor</option>
+      <option>viewer</option>
+    </select>
+  </p>
 
-    <section class="quick-search">
-      <h2>Quick search</h2>
-      <p class="hint">Type an alias name (e.g., "github") and press <kbd>Enter</kbd> to resolve</p>
-      <input type="text" id="search-input" class="search-input" placeholder="go/..." aria-label="Quick search aliases">
-    </section>
+  <h2>Quick open</h2>
+  <input id="go" placeholder="go/github">
+  <button id="goButton">Open</button>
 
-    <section class="links-list">
-      <h2>Your Links</h2>
-      <p class="hint" id="no-links-hint">No links yet. Create one above!</p>
-      <ul id="links-list"></ul>
-    </section>
-  </main>
+  <h2>Add or edit a link</h2>
+  <input id="alias" placeholder="Alias (github)">
+  <input id="url" placeholder="URL (https://github.com)">
+  <input id="desc" placeholder="Description">
+  <input id="tags" placeholder="Tags (code, work)">
+  <button id="saveButton">Save</button>
+  <p id="message"></p>
+
+  <h2>My links</h2>
+  <input id="search" placeholder="Search links">
+  <ul id="list"></ul>
 
   <script src="script.js"></script>
 </body>

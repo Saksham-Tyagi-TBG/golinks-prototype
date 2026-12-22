@@ -1,235 +1,46 @@
-/* ==== Variables ==== */
-:root {
-  --bg: #f8f9fa;
-  --fg: #212529;
-  --muted: #6c757d;
-  --accent: #2d3748;
-  --accent-hover: #1a202c;
-  --success: #38a169;
-  --success-bg: #d1e7dd;
-  --error: #dc2626;
-  --card: #ffffff;
-  --border: #e2e8f0;
+body {
+  font-family: Arial, sans-serif;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 0 10px;
+  background-color: #f2f6ff;
 }
 
-/* ==== Reset ==== */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
+h1 {
+  color: #1d4ed8;
+}
+
+input,
+select,
+button {
+  padding: 8px;
+  margin: 4px 0;
+}
+
+button {
+  background-color: #1d4ed8;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+ul {
   padding: 0;
 }
 
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--bg);
-  color: var(--fg);
-  line-height: 1.6;
-}
-
-/* ==== Typography ==== */
-h1, h2 {
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-h1 { font-size: 1.75rem; }
-h2 { font-size: 1.25rem; color: var(--accent); }
-
-p { margin-bottom: 1rem; }
-
-/* ==== Layout ==== */
-.page {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 2rem;
-}
-
-.header {
-  text-align: center;
-  margin-bottom: 2rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 2rem;
-}
-
-.create-section, .links-list {
-  background: var(--card);
-  padding: 1.5rem 2rem;
-  border-radius: 8px;
-  margin-bottom: 2rem;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-}
-
-/* ==== Forms ==== */
-.form-group {
-  margin-bottom: 1.25rem;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-
-.form-group.required label::after {
-  content: " *";
-  color: var(--error);
-}
-
-.form-group input, .form-group textarea, .form-group select {
-  width: 100%;
-  padding: 0.6rem 0.75rem;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: #fff;
-  transition: border-color 0.2s;
-}
-
-.form-group input:focus, .form-group textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--success-bg);
-}
-
-.form-group textarea {
-  min-height: 60px;
-  resize: vertical;
-}
-
-.form-group input[type="url"] {
-  padding-right: 4ch;
-}
-
-/* ==== Quick search ==== */
-.quick-search {
-  margin-bottom: 2rem;
-}
-
-.quick-search .hint {
-  color: var(--muted);
-  font-size: 0.875rem;
-  margin-bottom: 0.5rem;
-}
-
-.search-input {
-  width: 100%;
-  padding: 0.6rem 1rem;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: #fff;
-  transition: border-color 0.2s;
-}
-
-.search-input:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--success-bg);
-}
-
-/* ==== Buttons ==== */
-.btn-primary {
-  display: inline-block;
-  padding: 0.6rem 1.2rem;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 1rem;
-  font-weight: 500;
-  color: #fff;
-  background: var(--accent);
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 0.2s, transform 0.1s;
-}
-
-.btn-primary:hover {
-  background: var(--accent-hover);
-}
-
-.btn-primary:active {
-  transform: scale(0.98);
-}
-
-/* ==== Links List ==== */
-.links-list h2 {
-  margin-bottom: 1rem;
-}
-
-.hint {
-  color: var(--muted);
-  font-style: italic;
-  margin-bottom: 1rem;
-}
-
-#links-list {
+li {
   list-style: none;
+  background-color: white;
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
 }
 
-.link-item {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 0.75rem 1rem;
-  align-items: start;
-  padding: 0.75rem;
-  background: #fafafa;
-  border-radius: 6px;
-  margin-bottom: 0.75rem;
-  border: 1px solid var(--border);
-  transition: border-color 0.2s, background 0.2s;
+li button {
+  margin-right: 5px;
 }
 
-.link-item:hover {
-  border-color: var(--accent);
-  background: #f0f4f8;
-}
-
-.link-alias {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.85rem;
-  color: var(--accent);
-  white-space: nowrap;
-  text-decoration: none;
-}
-
-.link-alias:hover {
-  text-decoration: underline;
-}
-
-.link-actions {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-}
-
-.link-delete {
-  padding: 0.3rem 0.5rem;
-  font-size: 0.75rem;
-  background: #fef2f2;
-  color: var(--error);
-  border: 1px var(--error) solid;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.link-delete:hover {
-  background: var(--error);
-  color: #fff;
-}
-
-/* ==== Responsive ==== */
-@media (max-width: 480px) {
-  .link-item {
-    grid-template-columns: auto 1fr;
-    gap: 0.5rem 0.75rem;
-  }
-  
-  .link-actions {
-    grid-column: 1 / -1;
-    justify-self: end;
-    flex-direction: row;
-  }
+#message {
+  color: #b91c1c;
 }
