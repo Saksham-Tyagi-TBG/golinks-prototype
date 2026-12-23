@@ -3,11 +3,13 @@ body {
   max-width: 600px;
   margin: 20px auto;
   padding: 0 10px;
-  background-color: #f2f6ff;
+  background-color: #F7F5F0;
 }
 
 h1 {
-  color: #1d4ed8;
+  font-size: 60px;
+  font-family: "Audiowide", sans-serif;
+  color: #252923;
 }
 
 input,
@@ -18,7 +20,7 @@ button {
 }
 
 button {
-  background-color: #1d4ed8;
+  background-color: #252923;
   color: white;
   border: none;
   cursor: pointer;
@@ -43,4 +45,20 @@ li button {
 
 #message {
   color: #b91c1c;
+}
+
+h2 {
+  font-family: "Love Ya Like A Sister", cursive;
+  font-size: 40px;
+}
+
+p{
+  color: #252923;
+  font-family: "Audiowide", sans-serif;
+  display: flex;
+}
+
+select{
+  color: #252923;
+  font-family: "Love Ya Like A Sister", cursive;
 }
