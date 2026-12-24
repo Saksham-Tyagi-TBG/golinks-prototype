@@ -4,56 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Go Links</title>
-  <link rel="stylesheet" href="style.css">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Love+Ya+Like+A+Sister&display=swap" rel="stylesheet">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@100;200;300;400;500;600;700&family=Love+Ya+Like+A+Sister&display=swap" rel="stylesheet">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Go Links</h1>
-
-  <p>
-    <div class="category">
-      Namespace:
-    <select id="space">
-      <option>personal</option>
-      <option>team</option>
-    </select>
-    <div id="cat2">
-    Your role:
-    <select id="role">
-      <option>editor</option>
-      <option>viewer</option>
-    </select>
-
+  <header>
+    <div class="wrap">
+      <div>
+        <h1>Go Links</h1>
+        <p>Short names for the pages you open every day.</p>
+      </div>
+      <div class="switches">
+        <label>Namespace
+          <select id="space"><option>personal</option><option>team</option></select>
+        </label>
+        <label>Your role
+          <select id="role"><option>editor</option><option>viewer</option></select>
+        </label>
+      </div>
+      <div class="quick">
+        <input id="go" placeholder="go/github" aria-label="Alias to open">
+        <button id="goButton">Open</button>
+      </div>
     </div>
-    </div>
-  </p>
+  </header>
 
-  <h2>Quick open</h2>
-  <input id="go" placeholder="go/github">
-  <button id="goButton">Open</button>
+  <main class="wrap">
+    <section class="panel">
+      <h2>Add or edit a link</h2>
+      <input id="alias" placeholder="Alias (github)" aria-label="Alias">
+      <input id="url" placeholder="URL (https://github.com)" aria-label="URL">
+      <input id="desc" placeholder="Description" aria-label="Description">
+      <input id="tags" placeholder="Tags (code, work)" aria-label="Tags">
+      <button id="saveButton">Save</button>
+      <p id="message" role="status"></p>
+    </section>
 
-  <h2>Add or edit a link</h2>
-  <input id="alias" placeholder="Alias (github)">
-  <input id="url" placeholder="URL (https://github.com)">
-  <input id="desc" placeholder="Description">
-  <input id="tags" placeholder="Tags (code, work)">
-  <button id="saveButton">Save</button>
-  <p id="message"></p>
-
-  <h2>My links</h2>
-  <input id="search" placeholder="Search links">
-  <ul id="list"></ul>
+    <section>
+      <h2>My links</h2>
+      <input id="search" placeholder="Search links" aria-label="Search links">
+      <ul id="list"></ul>
+    </section>
+  </main>
 
   <script src="script.js"></script>
 </body>

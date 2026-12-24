@@ -1,64 +1,176 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  max-width: 600px;
-  margin: 20px auto;
-  padding: 0 10px;
-  background-color: #F7F5F0;
+  margin: 0;
+  font-family: "IBM Plex Sans", Arial, sans-serif;
+  color: #1c2b24;
+  background: #eef2ee radial-gradient(#c9d5cc 1px, transparent 1px) 0 0 / 22px 22px;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+/* Green header, like a road direction sign */
+header {
+  background: #1d2f27;
+  color: white;
+  border-bottom: 8px solid #311707;
+}
+
+header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
 }
 
 h1 {
-  font-size: 60px;
-  font-family: "Audiowide", sans-serif;
-  color: #252923;
+  margin: 0;
+  font: 52px "Audiowide", sans-serif;
+}
+
+header p {
+  margin: 4px 0 0;
+}
+
+.switches {
+  display: flex;
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.quick {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.quick input {
+  flex: 1;
+  font-size: 22px;
+  padding: 14px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+.panel {
+  background: white;
+  padding: 20px;
+  border: 2px solid #1c2b24;
+  border-radius: 10px;
+}
+
+.panel input,
+.panel button {
+  width: 100%;
+  margin-bottom: 10px;
 }
 
 input,
 select,
 button {
-  padding: 8px;
-  margin: 4px 0;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #9aaca0;
+  border-radius: 6px;
 }
 
 button {
-  background-color: #252923;
+  background: #1c2b24;
   color: white;
-  border: none;
+  border-color: #1c2b24;
   cursor: pointer;
+}
+
+.quick button {
+  background: #f4c430;
+  border-color: #f4c430;
+  color: #1c2b24;
+  font-weight: 600;
+  padding: 0 28px;
+}
+
+button:hover {
+  filter: brightness(1.25);
+}
+
+:focus-visible {
+  outline: 3px solid #e08a00;
+  outline-offset: 2px;
+}
+
+#search {
+  width: 100%;
 }
 
 ul {
   padding: 0;
+  margin: 14px 0 0;
 }
 
 li {
   list-style: none;
-  background-color: white;
-  border: 1px solid #ccc;
-  padding: 10px;
-  margin-bottom: 8px;
+  background: white;
+  border-left: 6px solid #12603f;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
   overflow-wrap: anywhere;
 }
 
+li strong {
+  display: block;
+  font-size: 20px;
+  color: #12603f;
+}
+
+li span {
+  display: block;
+  margin: 4px 0 10px;
+  font-size: 14px;
+}
+
 li button {
-  margin-right: 5px;
+  margin-right: 6px;
+  padding: 6px 14px;
+}
+
+#list:empty::after {
+  content: "No links to show. Add one, or change your search.";
 }
 
 #message {
   color: #b91c1c;
+  margin: 0;
 }
 
-h2 {
-  font-family: "Love Ya Like A Sister", cursive;
-  font-size: 40px;
-}
+@media (max-width: 720px) {
+  main {
+    grid-template-columns: 1fr;
+  }
 
-p{
-  color: #252923;
-  font-family: "Audiowide", sans-serif;
-  display: flex;
-}
-
-select{
-  color: #252923;
-  font-family: "Love Ya Like A Sister", cursive;
+  h1 {
+    font-size: 40px;
+  }
 }
